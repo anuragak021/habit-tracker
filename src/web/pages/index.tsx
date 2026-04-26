@@ -208,12 +208,12 @@ export default function HabitTracker() {
                 <p className="text-[11px] text-white font-medium truncate">{session.user.name}</p>
                 <p className="text-[10px] text-[#555] truncate">{session.user.email}</p>
               </div>
-              <button onClick={() => signOut()} className="text-[#555] hover:text-red-400 text-xs" title="Sign out">
+              <button onClick={() => signOut({ fetchOptions: { onSuccess: () => { window.location.href = "/auth"; } } })} className="text-[#555] hover:text-red-400 text-xs" title="Sign out">
                 ⏻
               </button>
             </div>
           ) : (
-            <button onClick={() => signOut()} className="w-full flex items-center justify-center text-[#555] hover:text-red-400 py-1" title="Sign out">
+            <button onClick={() => signOut({ fetchOptions: { onSuccess: () => { window.location.href = "/auth"; } } })} className="w-full flex items-center justify-center text-[#555] hover:text-red-400 py-1" title="Sign out">
               ⏻
             </button>
           )}
